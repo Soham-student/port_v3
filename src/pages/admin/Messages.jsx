@@ -13,7 +13,7 @@ export default function Messages({ onUnauthorized }) {
       if (err instanceof ApiError && err.status === 401) return onUnauthorized();
       setError(err.message);
     },
-    [onUnauthorized]
+    [onUnauthorized],
   );
 
   const load = useCallback(async () => {

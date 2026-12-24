@@ -23,8 +23,8 @@ export const Project = model(
       repo: { type: String, trim: true, default: '' },
       order: { type: Number, default: 0 },
     },
-    opts
-  )
+    opts,
+  ),
 );
 
 export const Experience = model(
@@ -37,8 +37,8 @@ export const Experience = model(
       description: { type: String, required: true, trim: true, maxlength: 600 },
       order: { type: Number, default: 0 },
     },
-    opts
-  )
+    opts,
+  ),
 );
 
 export const SkillGroup = model(
@@ -49,8 +49,8 @@ export const SkillGroup = model(
       items: { type: [String], default: [] },
       order: { type: Number, default: 0 },
     },
-    opts
-  )
+    opts,
+  ),
 );
 
 export const Message = model(
@@ -62,8 +62,8 @@ export const Message = model(
       message: { type: String, required: true, trim: true, maxlength: 4000 },
       read: { type: Boolean, default: false },
     },
-    opts
-  )
+    opts,
+  ),
 );
 
 export const Admin = model(
@@ -73,6 +73,6 @@ export const Admin = model(
       email: { type: String, required: true, unique: true, lowercase: true, trim: true },
       passwordHash: { type: String, required: true },
     },
-    opts
-  )
+    opts,
+  ),
 );

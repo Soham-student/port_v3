@@ -133,7 +133,10 @@
   border-radius: 999px;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
 }
 .a-btn:hover {
   border-color: var(--ink);

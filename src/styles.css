@@ -134,7 +134,8 @@ textarea {
 .reveal {
   opacity: 0;
   transform: translateY(18px);
-  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
     transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: calc(var(--i, 0) * 90ms);
 }
@@ -169,7 +170,10 @@ textarea {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 50;
-  transition: background 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    backdrop-filter 0.3s;
   border-bottom: 1px solid transparent;
 }
 .header.is-scrolled,
@@ -244,7 +248,9 @@ textarea {
 }
 .nav__link {
   background: linear-gradient(var(--ink), var(--ink)) left bottom / 0 1px no-repeat;
-  transition: color 0.2s, background-size 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition:
+    color 0.2s,
+    background-size 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .nav__link:hover,
 .nav__link.is-active {
@@ -256,7 +262,10 @@ textarea {
   padding: 0.68rem 1.24rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
 }
 .nav__cta:hover {
   background: var(--ink);
@@ -296,7 +305,10 @@ textarea {
     visibility: hidden;
     opacity: 0;
     transform: translateY(-6px);
-    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+    transition:
+      opacity 0.2s,
+      transform 0.2s,
+      visibility 0.2s;
   }
   .is-open .nav {
     visibility: visible;
@@ -335,7 +347,8 @@ textarea {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: linear-gradient(to right, rgba(42, 38, 37, 0.03) 1px, transparent 1px),
+  background-image:
+    linear-gradient(to right, rgba(42, 38, 37, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(42, 38, 37, 0.03) 1px, transparent 1px);
   background-size: 8.25rem 8.25rem;
   -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
@@ -428,7 +441,11 @@ textarea {
   font-size: 0.75rem;
   letter-spacing: 0.26em;
   cursor: pointer;
-  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s,
+    transform 0.25s;
 }
 .btn .arrow {
   transition: transform 0.25s;
@@ -604,7 +621,9 @@ textarea {
   align-items: start;
   column-gap: 0;
   padding-block: 2.9rem;
-  transition: background 0.3s, padding 0.3s;
+  transition:
+    background 0.3s,
+    padding 0.3s;
 }
 .row--link:hover {
   background: rgba(42, 38, 37, 0.03);
@@ -804,6 +823,55 @@ textarea {
     padding-top: 0;
   }
 }
+/* several roles at one organisation: a small timeline, latest dot filled */
+.roles {
+  max-width: 44rem;
+  margin-top: 2rem;
+  padding: 0;
+  list-style: none;
+}
+.roles li {
+  position: relative;
+  padding: 0 0 2rem 2rem;
+}
+.roles li:last-child {
+  padding-bottom: 0;
+}
+.roles li::before {
+  content: '';
+  position: absolute;
+  top: 0.35em;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+.roles li:last-child::before {
+  background: var(--accent);
+}
+.roles li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(0.35em + 15px);
+  bottom: -0.2em;
+  left: 5px;
+  width: 1px;
+  background: var(--line);
+}
+.roles h4 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+}
+.roles p {
+  margin-top: 0.5rem;
+  line-height: 1.65;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
 
 /* ---------- About ---------- */
 .about {
@@ -992,8 +1060,9 @@ textarea {
 }
 .footer__links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.2rem 2.6rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
   color: var(--muted);
   letter-spacing: 0.26em;
 }
@@ -1003,7 +1072,9 @@ textarea {
   gap: 0.5rem;
   color: var(--muted);
   background: linear-gradient(var(--ink), var(--ink)) left bottom / 0 1px no-repeat;
-  transition: color 0.2s, background-size 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition:
+    color 0.2s,
+    background-size 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .footer__links a:hover {
   color: var(--ink);
@@ -1016,7 +1087,6 @@ textarea {
   font-size: 0.8rem;
   line-height: 1.8;
 }
-
 
 /* ==========================================================================
    Motion
@@ -1062,7 +1132,9 @@ html.lenis body {
 /* Richer hover on work rows */
 .row__main,
 .row__num {
-  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s;
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 0.3s;
 }
 .row--link:hover .row__main {
   transform: translateX(0.8rem);
@@ -1071,7 +1143,9 @@ html.lenis body {
   color: var(--accent);
 }
 .tag {
-  transition: border-color 0.3s, color 0.3s;
+  transition:
+    border-color 0.3s,
+    color 0.3s;
 }
 .row--link:hover .tag {
   border-color: var(--ink);
@@ -1179,6 +1253,18 @@ a.row {
 .case__media {
   transform: scale(1.12);
   transition: transform 2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* real screenshots show whole: the frame takes the image's own shape, with no zoom or parallax */
+.case__cover:has(img) {
+  aspect-ratio: auto;
+}
+.case__cover:has(img) .case__parallax,
+.case__cover:has(img) .case__media {
+  position: static;
+  transform: none;
+}
+.case__cover .case__media img {
+  height: auto;
 }
 /* image wipes in from the top instead of just fading */
 .reveal-img.reveal {
@@ -1348,4 +1434,49 @@ a.row {
   .case__dash {
     width: 1.4rem;
   }
+}
+
+/* ==========================================================================
+   Activity heatmaps
+   ========================================================================== */
+.heatmap {
+  margin-top: clamp(2.5rem, 4vw, 4rem);
+}
+.heatmap__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+}
+.heatmap__scroll {
+  overflow-x: auto;
+  /* newest weeks stay in view on narrow screens */
+  direction: rtl;
+}
+.heatmap__grid {
+  direction: ltr;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, auto);
+  grid-auto-columns: minmax(10px, 1fr);
+  gap: 3px;
+}
+.heatmap__grid span {
+  aspect-ratio: 1;
+  background: var(--panel);
+}
+.heatmap__grid [data-level='1'] {
+  background: #9be9a8;
+}
+.heatmap__grid [data-level='2'] {
+  background: #40c463;
+}
+.heatmap__grid [data-level='3'] {
+  background: #30a14e;
+}
+.heatmap__grid [data-level='4'] {
+  background: #216e39;
 }

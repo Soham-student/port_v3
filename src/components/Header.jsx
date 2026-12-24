@@ -18,7 +18,12 @@ export default function Header() {
         <span style={{ transform: `scaleX(${progress})` }} />
       </div>
       <div className="container header__row">
-        <SectionLink id="top" className="brand" onClick={close} aria-label={`${site.name} — top of page`}>
+        <SectionLink
+          id="top"
+          className="brand"
+          onClick={close}
+          aria-label={`${site.name} — top of page`}
+        >
           <span className="brand__mark">{site.initials}</span>
           <span className="brand__name mono">{site.name}</span>
         </SectionLink>

@@ -11,8 +11,7 @@ export const slugify = (s) =>
 export async function uniqueSlug(Model, base, excludeId) {
   let slug = base;
   let n = 2;
-  const clash = () =>
-    Model.exists({ slug, ...(excludeId ? { _id: { $ne: excludeId } } : {}) });
+  const clash = () => Model.exists({ slug, ...(excludeId ? { _id: { $ne: excludeId } } : {}) });
   while (await clash()) slug = `${base.slice(0, 55)}-${n++}`;
   return slug;
 }

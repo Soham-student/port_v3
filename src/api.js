@@ -39,7 +39,9 @@ export class ApiError extends Error {
 // the bundled sample content so the site still renders.
 function offlineContent(path) {
   const withIds = (list, tag) =>
-    [...list].sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).map((d, i) => ({ _id: `${tag}${i}`, ...d }));
+    [...list]
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+      .map((d, i) => ({ _id: `${tag}${i}`, ...d }));
   if (path === '/projects') return withIds(sample.projects, 'p');
   if (path === '/skills') return withIds(sample.skills, 's');
   if (path === '/experience') return withIds(sample.experience, 'e');

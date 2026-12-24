@@ -85,7 +85,7 @@ export default function CoverArt({ seed }) {
               strokeWidth="2"
               opacity={s.o}
             />
-          )
+          ),
         )}
       </g>
       <rect width="1600" height="700" fill={`url(#bloom-${seed})`} />

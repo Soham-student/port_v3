@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import mongoose from 'mongoose';
-import * as seedData from '../../src/data/seedData.js';
+import * as seedData from '../../../src/data/seedData.js';
 
 const sort = { order: 1, createdAt: 1 };
 
@@ -29,7 +29,9 @@ export function listRouter(Model) {
       else if (modelName.includes('experience')) data = seedData.experience;
 
       const withIds = (list, tag) =>
-        [...list].sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).map((d, i) => ({ _id: `${tag}${i}`, ...d }));
+        [...list]
+          .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+          .map((d, i) => ({ _id: `${tag}${i}`, ...d }));
 
       if (modelName.includes('project')) res.json(withIds(data, 'p'));
       else if (modelName.includes('skill')) res.json(withIds(data, 's'));

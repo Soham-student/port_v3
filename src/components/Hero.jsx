@@ -24,8 +24,12 @@ export default function Hero() {
 
         <div className="hero__body">
           <div className="hero__copy">
-            <h2 className="hero__tagline anim" style={{ '--d': '0.55s' }}>{hero.tagline}</h2>
-            <p className="lead anim" style={{ '--d': '0.65s' }}>{hero.intro}</p>
+            <h2 className="hero__tagline anim" style={{ '--d': '0.55s' }}>
+              {hero.tagline}
+            </h2>
+            <p className="lead anim" style={{ '--d': '0.65s' }}>
+              {hero.intro}
+            </p>
             <div className="btn-row anim" style={{ '--d': '0.78s' }}>
               <SectionLink id="work" className="btn btn--solid mono">
                 Projects <Arrow />

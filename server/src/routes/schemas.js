@@ -11,10 +11,7 @@ const httpUrl = z
   .default('');
 
 const list = (maxItems, maxLen) =>
-  z
-    .array(z.string().trim().min(1).max(maxLen))
-    .max(maxItems)
-    .default([]);
+  z.array(z.string().trim().min(1).max(maxLen)).max(maxItems).default([]);
 
 const slug = z
   .string()
@@ -32,7 +29,7 @@ const imageUrl = z
   .max(300)
   .refine(
     (v) => v === '' || /^https?:\/\//i.test(v) || /^\/(?!\/)/.test(v),
-    'Use an https:// link or a path starting with /'
+    'Use an https:// link or a path starting with /',
   )
   .default('');
 

@@ -36,7 +36,9 @@ function ScrollManager() {
     scrollToId(id, { immediate: !samePage });
     if (samePage) return;
     // Content above the target loads in after navigation and shifts layout; re-aim.
-    const timers = [500, 1200].map((ms) => setTimeout(() => scrollToId(id, { immediate: true }), ms));
+    const timers = [500, 1200].map((ms) =>
+      setTimeout(() => scrollToId(id, { immediate: true }), ms),
+    );
     return () => timers.forEach(clearTimeout);
   }, [pathname, hash]);
 
