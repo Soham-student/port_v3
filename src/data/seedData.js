@@ -184,7 +184,7 @@ export const projects = [
     overview:
       'A quadcopter for the NIDAR AirMouse challenge, which sets a search task in a GPS-denied, maze-like indoor space. It is built on an S500 frame with Emax 1500 KV brushless motors, a DarkMatter Vishnu 50A, a Pro-Range 5000 mAh LiPo battery and a Pixhawk 6C flight controller.',
     challenge:
-      'Flying indoors without GPS while carrying the sensors and computer needed to map the surroundings and show the operator what the drone sees.',
+      'Flying indoors without GPS while carrying the sensors and computer needed to map the surroundings and show the operator what the drone sees.Making sure that the battery does not run out before the target is achieved.',
     approach:
       'A Raspberry Pi 5 processes the payload: an SLAMTEC RPLIDAR A1M8 360° laser scanner, a Benewake TFmini-S LiDAR over UART and a Raspberry Pi camera, held in a 3D-printed casing. Data reaches the ground station through a local Wi-Fi router, using 2.4 GHz for live LiDAR mapping and 5 GHz for the 24 fps video feed.',
     url: '',

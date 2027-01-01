@@ -20,19 +20,19 @@ export const nav = [
 ];
 
 export const hero = {
-  tagline: 'Building intelligent, end-to-end systems.',
+  tagline: 'More of a CREATOR  than a CONSUMER .',
   intro:
-    'I build complete software systems — from responsive React interfaces and reliable APIs to machine-learning pipelines, AI orchestration and automated deployments.',
+    "Someone who loves solving problems, whether they're hardware-related, software-related, or even completely non-technical (not that I'm wishing for those problems to happen!).",
   facts: [
     {
       label: 'Currently working with',
       value: 'C++ · Python',
     },
-    { label: 'Focus', value: "Full-stack engineering · applied AI · UAV's" },
-    {
-      label: 'Infrastructure',
-      value: 'Sql/NoSql · Kubernetes · Docker · Supabase',
-    },
+    { label: 'Focus', value: "Engineering Solution's · Problem Solving · UAV's" },
+    // {
+    //   label: 'Infrastructure',
+    //   value: 'Sql/NoSql · Kubernetes · Docker · Supabase',
+    // },
     { label: 'Based', value: 'India · working worldwide' },
   ],
 };
