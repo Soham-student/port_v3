@@ -24,7 +24,7 @@ export default function Header() {
           onClick={close}
           aria-label={`${site.name} — top of page`}
         >
-          <span className="brand__mark">{site.initials}</span>
+          <img className="brand__mark" src="/logo-mark.png" alt="" />
           <span className="brand__name mono">{site.name}</span>
         </SectionLink>
 

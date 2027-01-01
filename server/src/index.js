@@ -5,12 +5,12 @@ import { ensureSeed } from './seed.js';
 
 try {
   await connectDB().catch((err) =>
-    console.warn('MongoDB connection note (using fallback):', err.message),
+    console.warn('Database connection note (using fallback):', err.message),
   );
   await ensureSeed().catch((err) => console.warn('Seed note:', err.message));
   const app = await createApp();
-  app.listen(env.port, '0.0.0.0', () => {
-    console.log(`Server listening on http://0.0.0.0:${env.port}`);
+  app.listen(env.port, env.host, () => {
+    console.log(`Server listening on http://localhost:${env.port}`);
   });
 } catch (err) {
   console.error('Failed to start:', err.message);

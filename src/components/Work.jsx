@@ -36,7 +36,7 @@ export default function Work() {
           <Status state={state}>
             {state.data?.length === 0 && <p className="status">Projects coming soon.</p>}
             {state.data?.map((p, i) => (
-              <div className="reveal" key={p._id}>
+              <div className="reveal" key={p.id}>
                 <Row project={p} index={i} />
               </div>
             ))}

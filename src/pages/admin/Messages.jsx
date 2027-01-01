@@ -30,12 +30,12 @@ export default function Messages({ onUnauthorized }) {
 
   async function toggleRead(m) {
     try {
-      const updated = await api(`/admin/messages/${m._id}`, {
+      const updated = await api(`/admin/messages/${m.id}`, {
         method: 'PATCH',
         body: { read: !m.read },
         auth: true,
       });
-      setItems((list) => list.map((x) => (x._id === m._id ? updated : x)));
+      setItems((list) => list.map((x) => (x.id === m.id ? updated : x)));
     } catch (err) {
       handle(err);
     }
@@ -44,8 +44,8 @@ export default function Messages({ onUnauthorized }) {
   async function remove(m) {
     if (!window.confirm(`Delete the message from ${m.name}?`)) return;
     try {
-      await api(`/admin/messages/${m._id}`, { method: 'DELETE', auth: true });
-      setItems((list) => list.filter((x) => x._id !== m._id));
+      await api(`/admin/messages/${m.id}`, { method: 'DELETE', auth: true });
+      setItems((list) => list.filter((x) => x.id !== m.id));
     } catch (err) {
       handle(err);
     }
@@ -73,7 +73,7 @@ export default function Messages({ onUnauthorized }) {
       ) : (
         <ul className="a-list">
           {items.map((m) => (
-            <li key={m._id} className={`a-item a-item--msg${m.read ? '' : ' is-unread'}`}>
+            <li key={m.id} className={`a-item a-item--msg${m.read ? '' : ' is-unread'}`}>
               <div className="a-msg">
                 <p className="a-item__title">
                   {!m.read && <span className="a-dot" aria-label="Unread" />}

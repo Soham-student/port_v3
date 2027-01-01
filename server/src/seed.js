@@ -1,15 +1,13 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import bcrypt from 'bcryptjs';
-import mongoose from 'mongoose';
 import { env } from './config/env.js';
-import { connectDB } from './config/db.js';
+import { connectDB, disconnectDB, exclusively } from './config/db.js';
 import { Admin, Experience, Project, SkillGroup } from './models/index.js';
 import * as seedData from '../../src/data/seedData.js';
-import { slugify, uniqueSlug } from './utils/slug.js';
 
 /**
- * Inserts starter content into any EMPTY collection (or all of them with reset: true)
+ * Inserts starter content into any EMPTY table (or all of them with reset: true)
  * and makes sure the admin account from the environment exists.
  * With syncAdmin: true the admin password is overwritten from ADMIN_PASSWORD.
  */
@@ -20,41 +18,35 @@ export async function ensureSeed({ reset = false, syncAdmin = false } = {}) {
     [Experience, seedData.experience],
   ];
 
-  for (const [Model, docs] of sets) {
-    if (reset) await Model.deleteMany({});
-    if ((await Model.countDocuments()) === 0) {
-      await Model.insertMany(docs);
-      console.log(`Seeded ${docs.length} ${Model.modelName} documents`);
+  await exclusively(async (client) => {
+    for (const [Model, rows] of sets) {
+      if (reset) await Model.clear(client);
+      if ((await Model.count(client)) === 0) {
+        for (const row of rows) await Model.insert(row, client);
+        console.log(`Seeded ${rows.length} rows into ${Model.name}`);
+      }
     }
-  }
 
-  // Projects saved before slugs existed get one so their case-study page works.
-  for (const p of await Project.find({
-    $or: [{ slug: { $exists: false } }, { slug: '' }],
-  })) {
-    p.slug = await uniqueSlug(Project, slugify(p.title), p._id);
-    await p.save();
-  }
+    if (!env.adminEmail || !env.adminPassword) {
+      console.warn('ADMIN_EMAIL / ADMIN_PASSWORD not set: no admin account was created.');
+      return;
+    }
+    if (env.adminPassword.length < 10) {
+      console.warn('ADMIN_PASSWORD is shorter than 10 characters: admin account not created.');
+      return;
+    }
 
-  if (!env.adminEmail || !env.adminPassword) {
-    console.warn('ADMIN_EMAIL / ADMIN_PASSWORD not set: no admin account was created.');
-    return;
-  }
-  if (typeof env.adminPassword !== 'string' || env.adminPassword.length < 10) {
-    console.warn('ADMIN_PASSWORD is shorter than 10 characters: admin account not created.');
-    return;
-  }
-
-  const existing = await Admin.findOne({ email: env.adminEmail });
-  const passwordHash = await bcrypt.hash(env.adminPassword, 12);
-  if (!existing) {
-    await Admin.create({ email: env.adminEmail, passwordHash });
-    console.log(`Created admin account ${env.adminEmail}`);
-  } else if (syncAdmin) {
-    existing.passwordHash = passwordHash;
-    await existing.save();
-    console.log(`Updated admin password for ${env.adminEmail}`);
-  }
+    const existing = await Admin.findBy('email', env.adminEmail, client);
+    if (existing && !syncAdmin) return;
+    const passwordHash = await bcrypt.hash(env.adminPassword, 12);
+    if (existing) {
+      await Admin.update(existing.id, { passwordHash }, client);
+      console.log(`Updated admin password for ${env.adminEmail}`);
+    } else {
+      await Admin.insert({ email: env.adminEmail, passwordHash }, client);
+      console.log(`Created admin account ${env.adminEmail}`);
+    }
+  });
 }
 
 // CLI: `npm run seed` or `npm run seed:reset`
@@ -67,6 +59,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.error(err);
     process.exitCode = 1;
   } finally {
-    await mongoose.disconnect();
+    await disconnectDB();
   }
 }

@@ -41,7 +41,7 @@ function offlineContent(path) {
   const withIds = (list, tag) =>
     [...list]
       .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-      .map((d, i) => ({ _id: `${tag}${i}`, ...d }));
+      .map((d, i) => ({ id: `${tag}${i}`, ...d }));
   if (path === '/projects') return withIds(sample.projects, 'p');
   if (path === '/skills') return withIds(sample.skills, 's');
   if (path === '/experience') return withIds(sample.experience, 'e');
@@ -56,7 +56,8 @@ function offlineContent(path) {
 
 export async function api(path, { method = 'GET', body, auth = false } = {}) {
   const headers = {};
-  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const isFile = body instanceof Blob;
+  if (body !== undefined) headers['Content-Type'] = isFile ? body.type : 'application/json';
   if (auth) {
     const t = token.get();
     if (t) headers.Authorization = `Bearer ${t}`;
@@ -67,7 +68,7 @@ export async function api(path, { method = 'GET', body, auth = false } = {}) {
     res = await fetch(`${BASE}${path}`, {
       method,
       headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: isFile || body === undefined ? body : JSON.stringify(body),
     });
   } catch {
     const offline = method === 'GET' && !auth ? offlineContent(path) : undefined;

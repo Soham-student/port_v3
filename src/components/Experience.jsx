@@ -25,7 +25,7 @@ function Job({ roles }) {
         ) : (
           <ol className="roles">
             {roles.map((r) => (
-              <li key={r._id}>
+              <li key={r.id}>
                 <h4>{r.title}</h4>
                 {periods.length > 1 && <span className="mono">{r.period}</span>}
                 <p>{r.description}</p>
@@ -50,7 +50,7 @@ export default function Experience() {
         <div className="timeline">
           <Status state={state}>
             {byOrg(state.data ?? []).map((roles) => (
-              <Job roles={roles} key={roles[0]._id} />
+              <Job roles={roles} key={roles[0].id} />
             ))}
           </Status>
         </div>

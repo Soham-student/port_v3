@@ -37,8 +37,8 @@ const resources = {
       },
       {
         name: 'image',
-        label: 'Cover image (https:// link or /path — optional, artwork is generated if empty)',
-        type: 'text',
+        label: 'Cover image (upload or paste a link — optional, artwork is generated if empty)',
+        type: 'image',
       },
       { name: 'overview', label: 'Case study: Overview', type: 'textarea' },
       {

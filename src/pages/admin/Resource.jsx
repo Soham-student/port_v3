@@ -38,6 +38,33 @@ const fromForm = (form, fields) =>
     }),
   );
 
+const MAX_IMAGE_MB = 4; // same limit as the server
+
+function ImageField({ label, value, onChange, onUpload, busy }) {
+  return (
+    <>
+      <input
+        type="text"
+        aria-label={label}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      />
+      <input
+        type="file"
+        aria-label="Upload an image"
+        accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
+        disabled={busy}
+        onChange={(e) => {
+          const file = e.target.files[0];
+          e.target.value = ''; // lets the same file be picked again
+          if (file) onUpload(file);
+        }}
+      />
+      {value && <img className="a-preview" src={value} alt="Cover preview" />}
+    </>
+  );
+}
+
 export default function Resource({ name, config, onUnauthorized }) {
   const { fields, blank, title, summary } = config;
   const [items, setItems] = useState(null);
@@ -93,7 +120,7 @@ export default function Resource({ name, config, onUnauthorized }) {
       if (editing === 'new') {
         await api(`/admin/${name}`, { method: 'POST', body, auth: true });
       } else {
-        await api(`/admin/${name}/${editing._id}`, {
+        await api(`/admin/${name}/${editing.id}`, {
           method: 'PUT',
           body,
           auth: true,
@@ -108,10 +135,28 @@ export default function Resource({ name, config, onUnauthorized }) {
     }
   }
 
+  async function upload(field, file) {
+    setFieldErrors({});
+    if (file.size > MAX_IMAGE_MB * 1024 * 1024) {
+      setFieldErrors({ [field]: `Use an image under ${MAX_IMAGE_MB} MB` });
+      return;
+    }
+    setBusy(true);
+    try {
+      const { url } = await api('/admin/images', { method: 'POST', body: file, auth: true });
+      setForm((current) => current && { ...current, [field]: url });
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) return onUnauthorized();
+      setFieldErrors({ [field]: err.message });
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function remove(item) {
     if (!window.confirm(`Delete "${item.title}"? This can't be undone.`)) return;
     try {
-      await api(`/admin/${name}/${item._id}`, { method: 'DELETE', auth: true });
+      await api(`/admin/${name}/${item.id}`, { method: 'DELETE', auth: true });
       await load();
     } catch (err) {
       handle(err);
@@ -140,34 +185,45 @@ export default function Resource({ name, config, onUnauthorized }) {
           <h3>
             {editing === 'new' ? `New ${title.toLowerCase()}` : `Edit ${title.toLowerCase()}`}
           </h3>
-          {fields.map((f) => (
-            <label className="a-field" key={f.name}>
-              <span className="mono">{f.label}</span>
-              {f.type === 'checkbox' ? (
-                <input
-                  type="checkbox"
-                  className="a-check"
-                  checked={form[f.name]}
-                  onChange={(e) => setForm({ ...form, [f.name]: e.target.checked })}
-                />
-              ) : f.type === 'textarea' || f.type === 'lines' ? (
-                <textarea
-                  rows={f.type === 'lines' ? 6 : 4}
-                  value={form[f.name]}
-                  required={f.required}
-                  onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}
-                />
-              ) : (
-                <input
-                  type={f.type === 'number' ? 'number' : 'text'}
-                  value={form[f.name]}
-                  required={f.required}
-                  onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}
-                />
-              )}
-              {fieldErrors[f.name] && <span className="a-error">{fieldErrors[f.name]}</span>}
-            </label>
-          ))}
+          {fields.map((f) => {
+            const Field = f.type === 'image' ? 'div' : 'label';
+            return (
+              <Field className="a-field" key={f.name}>
+                <span className="mono">{f.label}</span>
+                {f.type === 'image' ? (
+                  <ImageField
+                    label={f.label}
+                    value={form[f.name]}
+                    busy={busy}
+                    onChange={(v) => setForm({ ...form, [f.name]: v })}
+                    onUpload={(file) => upload(f.name, file)}
+                  />
+                ) : f.type === 'checkbox' ? (
+                  <input
+                    type="checkbox"
+                    className="a-check"
+                    checked={form[f.name]}
+                    onChange={(e) => setForm({ ...form, [f.name]: e.target.checked })}
+                  />
+                ) : f.type === 'textarea' || f.type === 'lines' ? (
+                  <textarea
+                    rows={f.type === 'lines' ? 6 : 4}
+                    value={form[f.name]}
+                    required={f.required}
+                    onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}
+                  />
+                ) : (
+                  <input
+                    type={f.type === 'number' ? 'number' : 'text'}
+                    value={form[f.name]}
+                    required={f.required}
+                    onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}
+                  />
+                )}
+                {fieldErrors[f.name] && <span className="a-error">{fieldErrors[f.name]}</span>}
+              </Field>
+            );
+          })}
           {error && (
             <p className="a-error" role="alert">
               {error}
@@ -189,7 +245,7 @@ export default function Resource({ name, config, onUnauthorized }) {
       ) : (
         <ul className="a-list">
           {items.map((item) => (
-            <li key={item._id} className="a-item">
+            <li key={item.id} className="a-item">
               <div>
                 <p className="a-item__title">{item.title}</p>
                 <p className="a-muted">{summary(item)}</p>

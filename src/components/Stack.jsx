@@ -15,7 +15,7 @@ export default function Stack() {
         <Status state={state}>
           <div className="stack-grid">
             {state.data?.map((g, i) => (
-              <div className="stack-cell reveal" style={{ '--i': i }} key={g._id}>
+              <div className="stack-cell reveal" style={{ '--i': i }} key={g.id}>
                 <div className="stack-col">
                   <div className="stack-col__head mono">
                     <span>{g.title}</span>

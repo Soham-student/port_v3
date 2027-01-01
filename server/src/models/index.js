@@ -1,78 +1,68 @@
-import mongoose from 'mongoose';
+import { db } from '../config/db.js';
 
-const { Schema, model } = mongoose;
+const snake = (s) => s.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+export const isId = (id) => typeof id === 'string' && UUID.test(id);
 
-const opts = { timestamps: true, versionKey: false };
+/**
+ * Small query helper for one table. Column names come only from the lists below, never from a
+ * request; values are always bound parameters. Pass a client as `on` to join a transaction.
+ */
+function table(name, columns) {
+  const all = ['id', ...columns, 'createdAt', 'updatedAt'];
+  const fields = all.map((c) => `"${snake(c)}" as "${c}"`).join(', ');
+  const given = (data) => all.filter((c) => data[c] !== undefined);
+  const first = async (on, sql, params) => (await on.query(sql, params)).rows[0] ?? null;
 
-export const Project = model(
-  'Project',
-  new Schema(
-    {
-      title: { type: String, required: true, trim: true, maxlength: 80 },
-      slug: { type: String, trim: true, lowercase: true, unique: true, sparse: true },
-      description: { type: String, required: true, trim: true, maxlength: 400 },
-      role: { type: String, trim: true, maxlength: 60, default: 'Full-stack developer' },
-      tags: { type: [String], default: [] },
-      year: { type: Number, required: true },
-      featured: { type: Boolean, default: false },
-      image: { type: String, trim: true, default: '' },
-      overview: { type: String, trim: true, maxlength: 2500, default: '' },
-      challenge: { type: String, trim: true, maxlength: 2500, default: '' },
-      approach: { type: String, trim: true, maxlength: 2500, default: '' },
-      url: { type: String, trim: true, default: '' },
-      repo: { type: String, trim: true, default: '' },
-      order: { type: Number, default: 0 },
+  return {
+    name,
+    list: async (orderBy = '"order", created_at', on = db) =>
+      (await on.query(`select ${fields} from ${name} order by ${orderBy}`)).rows,
+    count: async (on = db) => (await first(on, `select count(*)::int as n from ${name}`)).n,
+    findBy: (column, value, on = db) =>
+      first(on, `select ${fields} from ${name} where "${snake(column)}" = $1`, [value]),
+    insert: (data, on = db) => {
+      const cols = given(data);
+      return first(
+        on,
+        `insert into ${name} (${cols.map((c) => `"${snake(c)}"`).join(', ')})
+         values (${cols.map((_, i) => `$${i + 1}`).join(', ')}) returning ${fields}`,
+        cols.map((c) => data[c]),
+      );
     },
-    opts,
-  ),
-);
-
-export const Experience = model(
-  'Experience',
-  new Schema(
-    {
-      period: { type: String, required: true, trim: true, maxlength: 40 },
-      title: { type: String, required: true, trim: true, maxlength: 100 },
-      org: { type: String, required: true, trim: true, maxlength: 60 },
-      description: { type: String, required: true, trim: true, maxlength: 600 },
-      order: { type: Number, default: 0 },
+    update: (id, data, on = db) => {
+      const cols = given(data);
+      const set = cols.map((c, i) => `"${snake(c)}" = $${i + 2}`);
+      return first(
+        on,
+        `update ${name} set ${[...set, 'updated_at = now()'].join(', ')}
+         where id = $1 returning ${fields}`,
+        [id, ...cols.map((c) => data[c])],
+      );
     },
-    opts,
-  ),
-);
+    remove: async (id, on = db) =>
+      (await on.query(`delete from ${name} where id = $1`, [id])).rowCount > 0,
+    clear: (on = db) => on.query(`delete from ${name}`),
+  };
+}
 
-export const SkillGroup = model(
-  'SkillGroup',
-  new Schema(
-    {
-      title: { type: String, required: true, trim: true, maxlength: 40 },
-      items: { type: [String], default: [] },
-      order: { type: Number, default: 0 },
-    },
-    opts,
-  ),
-);
-
-export const Message = model(
-  'Message',
-  new Schema(
-    {
-      name: { type: String, required: true, trim: true, maxlength: 100 },
-      email: { type: String, required: true, trim: true, lowercase: true, maxlength: 200 },
-      message: { type: String, required: true, trim: true, maxlength: 4000 },
-      read: { type: Boolean, default: false },
-    },
-    opts,
-  ),
-);
-
-export const Admin = model(
-  'Admin',
-  new Schema(
-    {
-      email: { type: String, required: true, unique: true, lowercase: true, trim: true },
-      passwordHash: { type: String, required: true },
-    },
-    opts,
-  ),
-);
+export const Project = table('projects', [
+  'title',
+  'slug',
+  'description',
+  'role',
+  'tags',
+  'year',
+  'featured',
+  'image',
+  'overview',
+  'challenge',
+  'approach',
+  'url',
+  'repo',
+  'order',
+]);
+export const Experience = table('experience', ['period', 'title', 'org', 'description', 'order']);
+export const SkillGroup = table('skill_groups', ['title', 'items', 'order']);
+export const Message = table('messages', ['name', 'email', 'message', 'read']);
+export const Admin = table('admins', ['email', 'passwordHash']);

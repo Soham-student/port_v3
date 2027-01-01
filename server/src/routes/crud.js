@@ -1,11 +1,15 @@
 import { Router } from 'express';
-import mongoose from 'mongoose';
 import * as seedData from '../../../src/data/seedData.js';
+import { isId } from '../models/index.js';
 
-const sort = { order: 1, createdAt: 1 };
+const samples = {
+  projects: seedData.projects,
+  experience: seedData.experience,
+  skill_groups: seedData.skills,
+};
 
 function checkId(req, res, next) {
-  if (!mongoose.isValidObjectId(req.params.id)) {
+  if (!isId(req.params.id)) {
     return res.status(400).json({ error: 'Invalid id' });
   }
   next();
@@ -16,27 +20,14 @@ export function listRouter(Model) {
   const r = Router();
   r.get('/', async (req, res) => {
     try {
-      if (mongoose.connection.readyState !== 1) {
-        throw new Error('DB offline');
-      }
-      const docs = await Model.find().sort(sort).lean();
-      res.json(docs);
-    } catch {
-      const modelName = Model.modelName.toLowerCase();
-      let data = [];
-      if (modelName.includes('project')) data = seedData.projects;
-      else if (modelName.includes('skill')) data = seedData.skills;
-      else if (modelName.includes('experience')) data = seedData.experience;
-
-      const withIds = (list, tag) =>
-        [...list]
-          .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-          .map((d, i) => ({ _id: `${tag}${i}`, ...d }));
-
-      if (modelName.includes('project')) res.json(withIds(data, 'p'));
-      else if (modelName.includes('skill')) res.json(withIds(data, 's'));
-      else if (modelName.includes('experience')) res.json(withIds(data, 'e'));
-      else res.json(data);
+      res.json(await Model.list());
+    } catch (err) {
+      console.warn(`Showing sample ${Model.name}:`, err.message);
+      res.json(
+        [...samples[Model.name]]
+          .sort((a, b) => a.order - b.order)
+          .map((d, i) => ({ id: `${Model.name}-${i}`, ...d })),
+      );
     }
   });
   return r;
@@ -47,23 +38,19 @@ export function writeRouter(Model, schema, prepare = async (d) => d) {
   const r = Router();
 
   r.post('/', async (req, res) => {
-    const doc = await Model.create(await prepare(schema.parse(req.body)));
+    const doc = await Model.insert(await prepare(schema.parse(req.body)));
     res.status(201).json(doc);
   });
 
   r.put('/:id', checkId, async (req, res) => {
     const data = await prepare(schema.parse(req.body), req.params.id);
-    const doc = await Model.findByIdAndUpdate(req.params.id, data, {
-      new: true,
-      runValidators: true,
-    });
+    const doc = await Model.update(req.params.id, data);
     if (!doc) return res.status(404).json({ error: 'Not found' });
     res.json(doc);
   });
 
   r.delete('/:id', checkId, async (req, res) => {
-    const doc = await Model.findByIdAndDelete(req.params.id);
-    if (!doc) return res.status(404).json({ error: 'Not found' });
+    if (!(await Model.remove(req.params.id))) return res.status(404).json({ error: 'Not found' });
     res.status(204).end();
   });
 

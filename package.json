@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Portfolio website — MERN stack (MongoDB, Express, React, Node)",
+  "description": "Portfolio website — Supabase (Postgres), Express, React, Node",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19"
   },
   "scripts": {
     "dev": "node --watch-path=server/src server/src/index.js",
@@ -14,6 +14,8 @@
     "start": "node server/src/index.js",
     "seed": "node server/src/seed.js",
     "seed:reset": "node server/src/seed.js --reset",
+    "migrate:mongo": "node server/src/migrate-from-mongo.js",
+    "migrate:images": "node server/src/migrate-images.js",
     "format": "npx --yes prettier@3 --write src server api vite.config.js"
   },
   "dependencies": {
@@ -25,17 +27,17 @@
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
     "lenis": "^1.3.27",
-    "mongoose": "^8.8.0",
     "morgan": "^1.10.0",
     "nodemailer": "^10.6.1",
+    "pg": "^8.23.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.28.0",
-    "zod": "^3.23.8"
+    "react-router-dom": "^7.18.8",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
-    "vite": "^5.4.11"
+    "vite": "^6.4.6"
   },
   "optionalDependencies": {
     "@rollup/rollup-linux-x64-gnu": "^4.68.4"

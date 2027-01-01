@@ -14,10 +14,11 @@ export function errorHandler(err, req, res, next) {
       fields: Object.fromEntries(err.issues.map((i) => [i.path.join('.') || '_', i.message])),
     });
   }
-  if (err.name === 'ValidationError') {
-    return res.status(400).json({ error: err.message });
+  // Postgres: a failed check constraint, or a value the column type can't hold (class 22).
+  if (err.code === '23514' || /^22\w{3}$/.test(err.code)) {
+    return res.status(400).json({ error: 'One of the values is not valid' });
   }
-  if (err.code === 11000) {
+  if (err.code === '23505') {
     return res.status(409).json({ error: 'That value is already in use' });
   }
   if (err.type === 'entity.parse.failed') {

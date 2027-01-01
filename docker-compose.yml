@@ -1,12 +1,15 @@
-# Local MongoDB for development:  docker compose up -d
+# Local Postgres for development, instead of a Supabase project:  docker compose up -d
+# DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres
 services:
-  mongo:
-    image: mongo:7
+  postgres:
+    image: postgres:17
     restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: postgres
     ports:
-      - '127.0.0.1:27017:27017'
+      - '127.0.0.1:5432:5432'
     volumes:
-      - mongo-data:/data/db
+      - postgres-data:/var/lib/postgresql/data
 
 volumes:
-  mongo-data:
+  postgres-data:
