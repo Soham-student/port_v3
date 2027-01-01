@@ -14,7 +14,6 @@
     "start": "node server/src/index.js",
     "seed": "node server/src/seed.js",
     "seed:reset": "node server/src/seed.js --reset",
-    "migrate:mongo": "node server/src/migrate-from-mongo.js",
     "migrate:images": "node server/src/migrate-images.js",
     "format": "npx --yes prettier@3 --write src server api vite.config.js"
   },

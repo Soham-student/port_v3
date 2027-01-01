@@ -206,7 +206,7 @@ export const skills = [
   },
   {
     title: 'Data & ML',
-    items: ['MongoDB', 'SQLite', 'Pandas', 'OpenPyXL', 'R', 'Vector search'],
+    items: ['PostgreSQL', 'SQLite', 'Pandas', 'OpenPyXL', 'R', 'Vector search'],
     order: 3,
   },
   {

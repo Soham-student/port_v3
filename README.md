@@ -57,17 +57,6 @@ Set `NODE_ENV=production`, `DATABASE_URL`, `SUPABASE_SECRET_KEY`, `JWT_SECRET`, 
 
 Set `SUPABASE_SECRET_KEY`, then run `npm run migrate:images` once. It creates the public `images` bucket and moves project covers from `public/` into it.
 
-### Moving from MongoDB
-
-With the old `MONGODB_URI` still in `.env` and `DATABASE_URL` set:
-
-```bash
-npm i --no-save mongodb
-npm run migrate:mongo
-```
-
-It only reads from MongoDB. The options are described at the top of `server/src/migrate-from-mongo.js`.
-
 ## API
 
 | Method | Path | Auth | Purpose |
