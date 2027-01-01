@@ -39,12 +39,12 @@ export const hero = {
 
 export const work = {
   title: "Products I've designed, built and shipped.",
-  sub: 'From backend architecture and data pipelines to AI agents, orchestration and deployment.',
+  //   sub: 'From backend architecture and data pipelines to AI agents, orchestration and deployment.',
 };
 
 export const stack = {
   title: 'Tools I reach for.',
-  sub: 'A cross-disciplinary stack for building, automating and deploying complete systems.',
+  // sub: 'A cross-disciplinary stack for building, automating and deploying complete systems.',
 };
 
 export const activity = { title: 'Consistency, day by day.' };
@@ -52,12 +52,11 @@ export const activity = { title: 'Consistency, day by day.' };
 export const experienceCopy = { title: "Where I've worked." };
 
 export const about = {
-  statement:
-    'I turn complex requirements into practical systems — measured, observable and easy to maintain.',
+  statement: ['Curious by nature,', 'Adaptable by Practicefind .'],
   paragraphs: [
-    "I'm Soham Dengale, a computer science student and full-stack developer working across interfaces, backend services, data pipelines and applied AI.",
-    'I build React and TypeScript frontends, Python and Node.js APIs, database-backed applications and ML workflows. I am also interested in AI orchestration: deterministic tools, retrieval, memory, model routing and evidence-aware responses that make LLM systems more reliable.',
-    'I care about testing, observability, reproducible builds and CI/CD, and I am looking for opportunities to contribute across the full lifecycle of a real product.',
+    "I'm Soham Dengale, a Computer Science student at MIT-WPU, Pune. I enjoy understanding how things work, questioning why they work the way they do, and finding ways to make them better.",
+    'I"ve never been particularly comfortable limiting myself to one area. I like exploring unfamiliar territory, connecting ideas from different fields and figuring things out along the way. For me, the interesting part isn"t just getting something to work, but understanding the process behind making it work.',
+    'I"m still learning, still exploring and constantly looking for the next problem worth solving.',
   ],
 };
 

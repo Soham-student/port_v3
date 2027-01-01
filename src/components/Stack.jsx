@@ -19,7 +19,7 @@ export default function Stack() {
                 <div className="stack-col">
                   <div className="stack-col__head mono">
                     <span>{g.title}</span>
-                    <span className="stack-col__idx">{String(i + 1).padStart(2, '0')}</span>
+                    {/* <span className="stack-col__idx">{String(i + 1).padStart(2, '0')}</span> */}
                   </div>
                   <ul>
                     {g.items.map((item) => (

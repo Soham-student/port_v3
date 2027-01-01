@@ -713,7 +713,8 @@ textarea {
   display: flex;
   justify-content: space-between;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 1.3rem;
+  font-weight: 520;
   letter-spacing: 0.34em;
 }
 .stack-col__idx {
@@ -726,7 +727,7 @@ textarea {
 .stack-col li {
   position: relative;
   padding: 0.45rem 0 0.45rem 1.3rem;
-  font-size: clamp(1.05rem, 1.15vw, 1.3rem);
+  font-size: clamp(1rem, 1.1vw, 1.2rem);
   letter-spacing: -0.03em;
 }
 .stack-col li::before {
